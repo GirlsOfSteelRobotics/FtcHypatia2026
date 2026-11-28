@@ -48,7 +48,7 @@ public class HypatiaShootandParkLower extends OpMode {
     private Command autoRoutine() {
         return sequential(
 
-                // start itttttttt befooooore yooooooou put the balllllllllls innnnnnn???????????????????
+                // start it before you put the balls in?
                 follow(follower, startToScore()),
 
                 intakeRampSubsystem.shooterOnCommand(),
