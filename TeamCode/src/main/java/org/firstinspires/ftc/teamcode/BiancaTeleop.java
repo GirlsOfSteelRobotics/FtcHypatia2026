@@ -32,8 +32,8 @@ public class BiancaTeleop extends OpMode {
     @Override
     public void loop() {
         double forward = -gamepad1.left_stick_y;
-        double lateral = gamepad1.left_stick_x;
-        double turn = gamepad1.right_stick_x;
+        double lateral = -gamepad1.left_stick_x;
+        double turn = -gamepad1.right_stick_x;
 
         follower.manual(forward, lateral, turn);
         follower.update();
@@ -46,6 +46,11 @@ public class BiancaTeleop extends OpMode {
         }
         if (gamepad1.left_bumper) {
             intake.intakeReverse();
+        }
+
+        if (gamepad1.b){
+           intake.feederOn();
+        }
 
         }
         if (gamepad1.y) {

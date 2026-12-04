@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 public class IntakeRampSubsystem {
     private final DcMotor intake;
+    private final DcMotor feeder;
     private final DcMotorEx shooter;
 
     private ElapsedTime timer;
@@ -18,6 +19,9 @@ public class IntakeRampSubsystem {
        intake = hardwareMap.get(DcMotor.class, "Intake");
        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+       feeder = hardwareMap.get(DcMotor.class, "Feeder");
+       feeder.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
        shooter = hardwareMap.get(DcMotorEx.class, " Shooter");
        shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
        shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -25,12 +29,12 @@ public class IntakeRampSubsystem {
     }
 
     public void intakeOn() {
-        intake.setPower(-0.45);
+        intake.setPower(-0.75);
         shooter.setPower(0.0);
     }
 
     public void intakeReverse() {
-        intake.setPower(0.45);
+        intake.setPower(0.75);
         shooter.setPower(0.0);
     }
 
@@ -40,6 +44,20 @@ public class IntakeRampSubsystem {
 
     public double intakeSpeed(){
         return intake.getPower();
+    }
+
+    public void feederOn(){
+        feeder.setPower(0.75);
+        shooter.setPower(0.0);
+    }
+
+    public void feederReverse(){
+        feeder.setPower(-0.75);
+        shooter.setPower(0.0);
+    }
+
+    public void feederOff(){
+        feeder.setPower(0.0);
     }
 
     public void shooterOn() {
