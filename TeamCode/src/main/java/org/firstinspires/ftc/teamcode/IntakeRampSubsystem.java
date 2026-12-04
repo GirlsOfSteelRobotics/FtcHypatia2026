@@ -15,10 +15,10 @@ public class IntakeRampSubsystem {
     private ElapsedTime timer;
 
     public IntakeRampSubsystem(HardwareMap hardwareMap){
-       intake = hardwareMap.get(DcMotor.class, "intake");
+       intake = hardwareMap.get(DcMotor.class, "Intake");
        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-       shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+       shooter = hardwareMap.get(DcMotorEx.class, " Shooter");
        shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
        shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -56,10 +56,10 @@ public class IntakeRampSubsystem {
         shooter.setPower(0);
     }
 
-    public Command shooterUnjam() {
-        if(shooter.getVelocity()<0.4)
-            shooterReverse();
-    }
+//    public Command shooterUnjam() {
+//        if(shooter.getVelocity()<0.4)
+//            shooterReverse();
+//    }
 
     public double getShooterSpeed(){
         return shooter.getVelocity();

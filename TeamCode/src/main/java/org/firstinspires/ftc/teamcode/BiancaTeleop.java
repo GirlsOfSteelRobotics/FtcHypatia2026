@@ -18,7 +18,7 @@ public class BiancaTeleop extends OpMode {
 
     @Override
     public void init() {
-        follower = SarahBotConstants.create(hardwareMap);
+        follower = Constants.create(hardwareMap);
         intake = new IntakeRampSubsystem(hardwareMap);
     }
 
@@ -67,7 +67,7 @@ public class BiancaTeleop extends OpMode {
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Follower Mode", follower.mode());
         telemetry.addData("Intake Speed", intake.intakeSpeed());
-        telemetry.addData("Shooter Speed", intake.shooterSpeed());
+        telemetry.addData("Shooter Speed", intake.getShooterSpeed());
         telemetry.update();
 
     }

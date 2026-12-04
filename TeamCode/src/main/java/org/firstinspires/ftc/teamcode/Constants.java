@@ -20,58 +20,55 @@ public class Constants {
 
     // Insert drivetrain config here
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
-
-            c.frontLeftName.set("FL");
-            c.frontRightName.set("FR");
-            c.backLeftName.set("BL");
-            c.backRightName.set("BR");
-            c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
-            c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
-            c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
-            c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
-        });
+        c.frontLeftName.set("FL");
+        c.frontRightName.set("FR");
+        c.backLeftName.set("BL");
+        c.backRightName.set("BR");
+        c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+        c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
+        c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+        c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
+    });
 
     // Insert localization config here
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
-        c.name.set("Pinpoint");
-        c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD);
-        c.xPodOffset.set(-1.2383162881445697);
-        c.yPodOffset.set(5.184031208669107);
-        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
-        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+        c.name.set("pinpoint");
+        c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        c.xPodOffset.set(-4.20492007037786);
+        c.yPodOffset.set(-2.498802575539416);
+        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
         c.offsetUnits.set(DistanceUnit.INCH);
     });
-
-    // Insert Foresignt config here
+    // Insert Foresight config here
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                Controller primaryTranslationalForward = Controller.proportional(0.27134792355640636);
-                Controller secondaryTranslationalForward = Controller.proportional(0.10025580720403943);
-                Controller primaryTranslationalLateral = Controller.proportional(0.3716731848778171);
-                Controller secondaryTranslationalLateral = Controller.proportional(0.13732331052194627);
+                Controller primaryTranslationalForward = Controller.proportional(0.3101435249062755);
+                Controller secondaryTranslationalForward = Controller.proportional(0.11458974526525599);
+                Controller primaryTranslationalLateral = Controller.proportional(0.5661282008594926);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.20916924299345346);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
 
-                c.coast.set(Controller.proportionalFeedforward(0.01840003596080439));
-                c.brake.set(Controller.proportionalFeedforward(0.01564003056668373));
+                c.coast.set(Controller.proportionalFeedforward(0.013321939608714377));
+                c.brake.set(Controller.proportionalFeedforward(0.01132364866740722));
 
-                c.headingFeedback.set(Controller.proportional(4.985764198776721));
-                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.04930055539685405, 0.007504503636486141));
+                c.headingFeedback.set(Controller.proportional(5.0378376145625525));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.05024178471365502, 0.007848709106654547));
 
-                c.linearBrakeCoefficients.set(Matrix.diag(0.07206668097375384, 0.022204709298704463));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(0.002140207253790586, 0.003226533166542073));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.08007611927252112, 0.04947234975257777));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0018401960488776225, 0.002279629545839698));
 
-                c.maxAchievableForwardVelocity.set(52.96131521327267);
-                c.maxAchievableStrafeVelocity.set(41.2799720260029);
-                c.naturalForwardDeceleration.set(40.831232528359166);
-                c.naturalStrafeDeceleration.set(63.77811274657652);
+                c.maxAchievableForwardVelocity.set(59.97122710110932);
+                c.maxAchievableStrafeVelocity.set(45.6689848565099);
+                c.naturalForwardDeceleration.set(29.01282477944355);
+                c.naturalStrafeDeceleration.set(59.46092128787468);
             }
     );
-
     // Insert Follower create() here
-    public static Follower create(HardwareMap h) {
+    public static Follower create(HardwareMap  h) {
         return new Follower(
                 new PinpointLocalizer(h, localizerConfig),
                 new Mecanum(h, drivetrainConfig),
