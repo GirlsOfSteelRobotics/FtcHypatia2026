@@ -22,10 +22,10 @@ public class IntakeRampSubsystem {
        feeder = hardwareMap.get(DcMotor.class, "Feeder");
        feeder.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-       shooter = hardwareMap.get(DcMotorEx.class, " Shooter");
-       shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-       shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-       shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+       shooter = hardwareMap.get(DcMotorEx.class, "Shooter");
+       shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+       //shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+       //shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     public void intakeOn() {
@@ -52,7 +52,7 @@ public class IntakeRampSubsystem {
     }
 
     public void feederReverse(){
-        feeder.setPower(-0.75);
+        feeder.setPower(-1.0);
         shooter.setPower(0.0);
     }
 
@@ -61,13 +61,13 @@ public class IntakeRampSubsystem {
     }
 
     public void shooterOn() {
-        shooter.setPower(1.0);
+        shooter.setPower(0.75);
         intake.setPower(0);
     }
 
     public void shooterReverse() {
+        shooter.setPower(-0.75);
         intake.setPower(0);
-        shooter.setPower(-0.2);
     }
 
     public void shooterOff() {

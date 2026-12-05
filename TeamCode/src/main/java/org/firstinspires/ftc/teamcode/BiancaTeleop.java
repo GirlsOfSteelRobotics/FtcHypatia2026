@@ -12,8 +12,6 @@ public class BiancaTeleop extends OpMode {
     private Follower follower;
 
 
-
-
     private IntakeRampSubsystem intake;
 
     @Override
@@ -39,32 +37,33 @@ public class BiancaTeleop extends OpMode {
         follower.update();
 
 
-        if (gamepad1.left_trigger > 0.5) {
+        if (gamepad2.left_trigger > 0.5) {
             intake.intakeOn();
         } else {
             intake.intakeOff();
         }
-        if (gamepad1.left_bumper) {
+        if (gamepad2.left_bumper) {
             intake.intakeReverse();
         }
 
-        if (gamepad1.b){
-           intake.feederOn();
-        }
-
-        }
-        if (gamepad1.y) {
-            intake.shooterOn();
+        if (gamepad2.b) {
+            intake.feederOn();
         } else {
-            intake.shooterOff();
-
+            intake.feederOff();
         }
-        if (gamepad1.a) {
+
+        if (gamepad2.x) {
+            intake.feederReverse();
+        } else {
+            intake.feederOff();
+        }
+
+        if (gamepad2.y) {
+            intake.shooterOn();
+        } else if (gamepad2.a){
             intake.shooterReverse();
         } else {
-            intake.shooterOff();
-
-
+        intake.shooterOff();
         }
 
         telemetry.addData("X", follower.pose().x());
