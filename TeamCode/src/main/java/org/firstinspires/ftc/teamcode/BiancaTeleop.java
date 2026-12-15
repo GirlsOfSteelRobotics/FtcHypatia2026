@@ -58,9 +58,9 @@ public class BiancaTeleop extends OpMode {
             intake.feederOff();
         }
 
-        if (gamepad2.y) {
+        if (gamepad2.right_trigger > 0.5) {
             intake.shooterOn();
-        } else if (gamepad2.a){
+        } else if (gamepad2.right_bumper){
             intake.shooterReverse();
         } else {
         intake.shooterOff();
