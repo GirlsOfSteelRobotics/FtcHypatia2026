@@ -25,6 +25,7 @@ public class Limelightsubsystem {
         limelight.start(); // This tells Limelight to start looking!
         limelight.pipelineSwitch(0); // Switch to pipeline number 0
         limelight.captureSnapshot("auto_pov_10s");
+
     }
 
     public Command getInformation() {
@@ -64,6 +65,7 @@ public class Limelightsubsystem {
         }
         }
 
+        return null;
     }
 }
 

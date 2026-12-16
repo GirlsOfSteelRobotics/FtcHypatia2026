@@ -16,13 +16,14 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 public class IntakeRampSubsystem {
     private final DcMotor intake;
+    private final DcMotor feeder;
     private final DcMotorEx shooter;
     private final Limelight3A limelight;
     private ElapsedTime timer;
 
-    public IntakeRampSubsystem(HardwareMap hardwareMap) {
-        intake = hardwareMap.get(DcMotor.class, "intake");
-        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+    public IntakeRampSubsystem(HardwareMap hardwareMap){
+       intake = hardwareMap.get(DcMotor.class, "Intake");
+       intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -34,15 +35,22 @@ public class IntakeRampSubsystem {
         limelight.start(); // This tells Limelight to start looking!
         limelight.pipelineSwitch(0); // Switch to pipeline number 0
 
+       feeder = hardwareMap.get(DcMotor.class, "Feeder");
+       feeder.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+       shooter = hardwareMap.get(DcMotorEx.class, "Shooter");
+       shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+       //shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+       //shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
     public void intakeOn() {
-        intake.setPower(-0.45);
+        intake.setPower(-0.75);
         shooter.setPower(0.0);
     }
 
     public void intakeReverse() {
-        intake.setPower(0.45);
+        intake.setPower(0.75);
         shooter.setPower(0.0);
     }
 
@@ -50,18 +58,32 @@ public class IntakeRampSubsystem {
         intake.setPower(0);
     }
 
-    public double intakeSpeed() {
+    public double intakeSpeed(){
         return intake.getPower();
     }
 
+    public void feederOn(){
+        feeder.setPower(0.75);
+        shooter.setPower(0.0);
+    }
+
+    public void feederReverse(){
+        feeder.setPower(-1.0);
+        shooter.setPower(0.0);
+    }
+
+    public void feederOff(){
+        feeder.setPower(0.0);
+    }
+
     public void shooterOn() {
-        shooter.setPower(1.0);
+        shooter.setPower(0.75);
         intake.setPower(0);
     }
 
     public void shooterReverse() {
+        shooter.setPower(-0.75);
         intake.setPower(0);
-        shooter.setPower(-0.2);
     }
 
     public void shooterOff() {
@@ -93,7 +115,7 @@ public class IntakeRampSubsystem {
 
     //}
 
-    public double getShooterSpeed() {
+    public double getShooterSpeed(){
         return shooter.getVelocity();
     }
 
@@ -108,7 +130,6 @@ public class IntakeRampSubsystem {
     public Command intakeRampReverse() {
         return instant(() -> intakeReverse());
     }
-
     public Command shooterOnCommand() {
         return instant(() -> shooterOn());
     }
@@ -139,7 +160,7 @@ public class IntakeRampSubsystem {
                     }
                     if (getShooterSpeed() == 0) {
                         //intakeReverse();
-                        //shooterReverse();
+                       //shooterReverse();
                         timer.reset();
                         while (timer.seconds() <= 1.0) {
                             intakeReverse();
