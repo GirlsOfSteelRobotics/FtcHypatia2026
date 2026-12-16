@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
 import com.pedropathing.ivy.Command;
@@ -47,5 +48,13 @@ public class Limelightsubsystem {
             }
         }
         return false;
+    }
+
+    public Command shootAccepted() {
+        if (shooterApproval == true) {
+            return instant(intake.shooterOn());
+        } else {
+            return instant(intake.shooterOff());
+        }
     }
 }
