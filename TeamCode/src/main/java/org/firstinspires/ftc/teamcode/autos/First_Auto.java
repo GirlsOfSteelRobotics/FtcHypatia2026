@@ -94,6 +94,5 @@ public class First_Auto extends OpMode {
     public void stop()
     {
         OpModeStorage.autonmousEndPose = follower.pose();
-    }
-
+    };
 }

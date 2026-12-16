@@ -25,7 +25,6 @@ public class Limelightsubsystem {
         limelight.start(); // This tells Limelight to start looking!
         limelight.pipelineSwitch(0); // Switch to pipeline number 0
         limelight.captureSnapshot("auto_pov_10s");
-
     }
 
     public Command getInformation() {
@@ -59,6 +58,12 @@ public class Limelightsubsystem {
             double StrafeDistance_3D = fiducial.getRobotPoseTargetSpace().getPosition().y;
             telemetry.addData("Fiducial " + id, "is " + StrafeDistance_3D + " meters away");
         }
+        if (result.isValid()) {
+            LLStatus status = result.getBotpose();
+            telemetry.addData("Limelight Status", status);
+        }
+        }
+
     }
 }
 

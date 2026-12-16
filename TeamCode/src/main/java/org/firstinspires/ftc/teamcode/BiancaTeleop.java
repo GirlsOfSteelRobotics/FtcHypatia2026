@@ -11,9 +11,6 @@ public class BiancaTeleop extends OpMode {
 
     private Follower follower;
 
-
-
-
     private IntakeRampSubsystem intake;
 
     @Override

@@ -2,26 +2,38 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.LLStatus;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 public class IntakeRampSubsystem {
     private final DcMotor intake;
     private final DcMotorEx shooter;
-
+    private final Limelight3A limelight;
     private ElapsedTime timer;
 
-    public IntakeRampSubsystem(HardwareMap hardwareMap){
-       intake = hardwareMap.get(DcMotor.class, "intake");
-       intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+    public IntakeRampSubsystem(HardwareMap hardwareMap) {
+        intake = hardwareMap.get(DcMotor.class, "intake");
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-       shooter = hardwareMap.get(DcMotorEx.class, "shooter");
-       shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-       shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-       shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+        shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
+        limelight.setPollRateHz(100); // This sets how often we ask Limelight for data (100 times per second)
+        limelight.start(); // This tells Limelight to start looking!
+        limelight.pipelineSwitch(0); // Switch to pipeline number 0
+
     }
 
     public void intakeOn() {
@@ -38,7 +50,7 @@ public class IntakeRampSubsystem {
         intake.setPower(0);
     }
 
-    public double intakeSpeed(){
+    public double intakeSpeed() {
         return intake.getPower();
     }
 
@@ -56,12 +68,32 @@ public class IntakeRampSubsystem {
         shooter.setPower(0);
     }
 
-    public Command shooterUnjam() {
-        if(shooter.getVelocity()<0.4)
-            shooterReverse();
-    }
+   public void limelight(){
+       LLResult result = limelight.getLatestResult();
+       if(result !=null&&result.isValid())
 
-    public double getShooterSpeed(){
+       {
+           double tx = result.getTx(); // How far left or right the target is (degrees)
+           double ty = result.getTy(); // How far up or down the target is (degrees)
+           double ta = result.getTa(); // How big the target looks (0%-100% of the image)
+
+           telemetry.addData("Target X", tx);
+           telemetry.addData("Target Y", ty);
+           telemetry.addData("Target Area", ta);
+       }   else
+
+       {
+           telemetry.addData("Limelight", "No Targets");
+       }
+   }
+
+    //public Command shooterUnjam() {
+    //if(shooter.getVelocity()<0.4)
+    //  shooterReverse();
+
+    //}
+
+    public double getShooterSpeed() {
         return shooter.getVelocity();
     }
 
@@ -76,6 +108,7 @@ public class IntakeRampSubsystem {
     public Command intakeRampReverse() {
         return instant(() -> intakeReverse());
     }
+
     public Command shooterOnCommand() {
         return instant(() -> shooterOn());
     }
@@ -106,7 +139,7 @@ public class IntakeRampSubsystem {
                     }
                     if (getShooterSpeed() == 0) {
                         //intakeReverse();
-                       //shooterReverse();
+                        //shooterReverse();
                         timer.reset();
                         while (timer.seconds() <= 1.0) {
                             intakeReverse();
