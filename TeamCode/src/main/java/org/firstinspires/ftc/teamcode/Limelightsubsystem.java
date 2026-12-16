@@ -28,44 +28,24 @@ public class Limelightsubsystem {
 
     }
 
-    public Command getInformation() {
+    public boolean shooterApproval() {
         LLResult result = limelight.getLatestResult();
         if (result != null && result.isValid()) {
-            double tx = result.getTx(); // How far left or right the target is (degrees)
-            double ty = result.getTy(); // How far up or down the target is (degrees)
-            double ta = result.getTa(); // How big the target looks (0%-100% of the image)
-
-            telemetry.addData("Target X", tx);
-            telemetry.addData("Target Y", ty);
-            telemetry.addData("Target Area", ta);
-        } else {
-            telemetry.addData("Limelight", "No Targets");
-        }
-        if (result != null && result.isValid()) {
-            Pose3D botpose = result.getBotpose();
-            if (botpose != null) {
-                double x = botpose.getPosition().x;
-                double y = botpose.getPosition().y;
-                telemetry.addData("MT1 Location", "(" + x + ", " + y + ")");
+            // Function to see if shooting is approved or not -->
+            List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
+            for (LLResultTypes.FiducialResult fiducial : fiducials) {
+                int id = fiducial.getFiducialId(); // The ID number of the fiducial
+                if (id == 35 || id == 36) {
+                    double x = fiducial.getTargetXDegrees(); // Where it is (left-right)
+                    double y = fiducial.getTargetYDegrees(); // Where it is (up-down)
+                    if (x > 10 && x < 20) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
             }
-
-
         }
-        List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
-        for (LLResultTypes.FiducialResult fiducial : fiducials) {
-            int id = fiducial.getFiducialId(); // The ID number of the fiducial
-            double x = fiducial.getTargetXDegrees(); // Where it is (left-right)
-            double y = fiducial.getTargetYDegrees(); // Where it is (up-down)
-            double StrafeDistance_3D = fiducial.getRobotPoseTargetSpace().getPosition().y;
-            telemetry.addData("Fiducial " + id, "is " + StrafeDistance_3D + " meters away");
-        }
-        if (result.isValid()) {
-            LLStatus status = result.getBotpose();
-            telemetry.addData("Limelight Status", status);
-        }
-        }
-
-        return null;
+        return false;
     }
 }
-

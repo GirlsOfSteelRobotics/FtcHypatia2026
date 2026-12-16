@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -61,12 +62,13 @@ public class BiancaTeleop extends OpMode {
             intake.feederOff();
         }
 
-        if (gamepad2.right_trigger > 0.5) {
+        if (gamepad2.right_trigger > 0.5 && shooterApproved()) {
             intake.shooterOn();
         } else if (gamepad2.right_bumper){
             intake.shooterReverse();
         } else {
         intake.shooterOff();
+
         }
 
         telemetry.addData("X", follower.pose().x());
