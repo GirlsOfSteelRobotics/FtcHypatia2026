@@ -17,10 +17,14 @@ public class BiancaTeleop extends OpMode {
 
     private IntakeRampSubsystem intake;
 
+    private Limelightsubsystem ll;
+
+
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
         intake = new IntakeRampSubsystem(hardwareMap);
+        ll = new Limelightsubsystem (hardwareMap);
     }
 
     @Override
@@ -62,7 +66,7 @@ public class BiancaTeleop extends OpMode {
             intake.feederOff();
         }
 
-        if (gamepad2.right_trigger > 0.5 && shooterApproved()) {
+        if (gamepad2.right_trigger > 0.5 && ll.shooterApproval()) {
             intake.shooterOn();
         } else if (gamepad2.right_bumper){
             intake.shooterReverse();
